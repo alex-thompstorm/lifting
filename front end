@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Liftetime — How Much Have You Lifted?</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --cream:    #FFF8EE;
+    --warm1:    #F4A261;
+    --warm2:    #E76F51;
+    --warm3:    #E9C46A;
+    --brown:    #8B4513;
+    --softbrown:#C47B3A;
+    --text:     #4A2C0A;
+    --card-bg:  #FFF0D9;
+    --shadow:   rgba(139,69,19,0.18);
+    --outline:  3px solid var(--brown);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    font-family: 'Nunito', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── background blobs ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 10% 15%, #F4C58A44 0%, transparent 70%),
+      radial-gradient(ellipse 50% 50% at 90% 80%, #E9C46A33 0%, transparent 70%),
+      radial-gradient(ellipse 40% 35% at 80% 10%, #F4A26122 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: relative; z-index: 1;
+    padding: 28px 32px 0;
+    display: flex; align-items: center; gap: 16px;
+  }
+
+  .logo-dumbbell {
+    width: 52px; height: 52px;
+    flex-shrink: 0;
+  }
+
+  .site-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--brown);
+    line-height: 1;
+    letter-spacing: -0.5px;
+  }
+  .site-title span { color: var(--warm2); }
+
+  .tagline {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--softbrown);
+    margin-top: 2px;
+    letter-spacing: 0.4px;
+  }
+
+  /* ── HERO TEXT ── */
+  .hero {
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: 48px 24px 24px;
+  }
+
+  .hero h1 {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 800;
+    color: var(--brown);
+    line-height: 1.2;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--warm2);
+    text-decoration: underline;
+    text-decoration-color: var(--warm3);
+    text-underline-offset: 4px;
+  }
+
+  .hero p {
+    margin-top: 12px;
+    font-size: 1rem;
+    color: var(--softbrown);
+    max-width: 520px;
+    margin-inline: auto;
+    line-height: 1.6;
+  }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    position: relative; z-index: 1;
+    text-align: center;
+    margin: 40px 24px 20px;
+  }
+  .section-label span {
+    display: inline-block;
+    background: var(--warm3);
+    border: var(--outline);
+    border-radius: 999px;
+    padding: 6px 22px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--brown);
+    box-shadow: 3px 3px 0 var(--brown);
+    letter-spacing: 0.5px;
+  }
+
+  /* ── EXERCISE GRID ── */
+  .exercise-grid {
+    position: relative; z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 24px;
+    max-width: 900px;
+    margin: 0 auto 60px;
+    padding: 0 28px;
+  }
+
+  /* ── CARD ── */
+  .exercise-card {
+    background: var(--card-bg);
+    border: var(--outline);
+    border-radius: 24px;
+    box-shadow: 5px 5px 0 var(--brown);
+    padding: 28px 20px 22px;
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    text-decoration: none;
+    color: inherit;
+    -webkit-tap-highlight-color: transparent;
+    animation: popIn 0.5s cubic-bezier(.34,1.56,.64,1) both;
+  }
+  .exercise-card:nth-child(1){ animation-delay:.05s }
+  .exercise-card:nth-child(2){ animation-delay:.12s }
+  .exercise-card:nth-child(3){ animation-delay:.19s }
+  .exercise-card:nth-child(4){ animation-delay:.26s }
+  .exercise-card:nth-child(5){ animation-delay:.33s }
+  .exercise-card:nth-child(6){ animation-delay:.40s }
+
+  @keyframes popIn {
+    from { opacity:0; transform: scale(0.7) translateY(20px); }
+    to   { opacity:1; transform: scale(1) translateY(0); }
+  }
+
+  .exercise-card:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 8px 8px 0 var(--brown);
+  }
+  .exercise-card:active {
+    transform: translateY(2px) scale(0.98);
+    box-shadow: 2px 2px 0 var(--brown);
+  }
+
+  .card-icon {
+    width: 110px; height: 110px;
+    border-radius: 18px;
+    background: var(--warm3);
+    border: 2.5px solid var(--brown);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+
+  .card-icon svg {
+    width: 88px; height: 88px;
+  }
+
+  .card-name {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--brown);
+    text-align: center;
+  }
+
+  .card-cta {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--warm2);
+    background: #fff;
+    border: 2px solid var(--warm2);
+    border-radius: 999px;
+    padding: 4px 16px;
+    letter-spacing: 0.3px;
+  }
+
+  /* ── FOOTER NOTE ── */
+  .footer-note {
+    position: relative; z-index: 1;
+    text-align: center;
+    padding-bottom: 36px;
+    font-size: 0.8rem;
+    color: #b07040;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 480px) {
+    .exercise-grid { grid-template-columns: 1fr 1fr; gap: 16px; padding: 0 16px; }
+    .hero h1 { font-size: 1.6rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <!-- Logo dumbbell SVG -->
+  <svg class="logo-dumbbell" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="4" y="20" width="8" height="12" rx="3" fill="#E76F51" stroke="#8B4513" stroke-width="2"/>
+    <rect x="2" y="17" width="6" height="18" rx="2.5" fill="#F4A261" stroke="#8B4513" stroke-width="2"/>
+    <rect x="40" y="20" width="8" height="12" rx="3" fill="#E76F51" stroke="#8B4513" stroke-width="2"/>
+    <rect x="44" y="17" width="6" height="18" rx="2.5" fill="#F4A261" stroke="#8B4513" stroke-width="2"/>
+    <rect x="10" y="23" width="32" height="6" rx="3" fill="#C47B3A" stroke="#8B4513" stroke-width="2"/>
+  </svg>
+  <div>
+    <div class="site-title">Lift<span>etime</span></div>
+    <div class="tagline">Track every pound you've ever moved 🏋️</div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>How much have you<br/><em>really</em> lifted in your life?</h1>
+  <p>Log your workouts, we'll add it all up — then show you something wild to put it in perspective.</p>
+</div>
+
+<!-- SECTION LABEL -->
+<div class="section-label"><span>👇 Pick an exercise to get started</span></div>
+
+<!-- EXERCISE GRID -->
+<div class="exercise-grid">
+
+  <!-- BENCH PRESS -->
+  <button class="exercise-card" onclick="alert('Bench Press — coming soon!')">
+    <div class="card-icon">
+      <svg viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- bench -->
+        <rect x="12" y="52" width="64" height="10" rx="4" fill="#C47B3A" stroke="#8B4513" stroke-width="2"/>
+        <rect x="18" y="62" width="8" height="14" rx="3" fill="#8B4513"/>
+        <rect x="62" y="62" width="8" height="14" rx="3" fill="#8B4513"/>
+        <!-- bar -->
+        <rect x="8" y="38" width="72" height="7" rx="3.5" fill="#8B4513" stroke="#4A2C0A" stroke-width="1.5"/>
+        <!-- left plates -->
+        <rect x="8" y="33" width="6" height="17" rx="2" fill="#E76F51" stroke="#8B4513" stroke-width="1.5"/>
+        <rect x="14" y="35" width="4" height="13" rx="1.5" fill="#F4A261" stroke="#8B4513" stroke-width="1"/>
+        <!-- right plates -->
+        <rect x="74" y="33" width="6" height="17" rx="2" fill="#E76F51" stroke="#8B4513" stroke-width="1.5"/>
+        <rect x="70" y="35" width="4" height="13" rx="1.5" fill="#F4A261" stroke="#8B4513" stroke-width="1"/>
+        <!-- cartoon person lying -->
+        <!-- body -->
+        <rect x="28" y="42" width="32" height="10" rx="5" fill="#FDDCAA" stroke="#8B4513" stroke-width="1.5"/>
+        <!-- head -->
+        <circle cx="66" cy="46" r="8" fill="#FDDCAA" stroke="#8B4513" stroke-width="1.5"/>
+        <!-- eyes -->
+        <circle cx="64" cy="45" r="1.2" fill="#4A2C0A"/>
+        <circle cx="68" cy="45" r="1.2" fill="#4A2C0A"/>
+        <!-- smile -->
+        <path d="M63 48.5 Q66 51 69 48.5" stroke="#8B4513" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        <!-- arms up -->
+        <line x1="34" y1="44" x2="34" y2="37" stroke="#FDDCAA" stroke-width="4" stroke-linecap="round"/>
+        <line x1="54" y1="44" x2="54" y2="37" stroke="#FDDCAA" stroke-width="4" stroke-linecap="round"/>
+        <!-- hands -->
+        <circle cx="34" cy="36" r="3" fill="#FDDCAA" stroke="#8B4513" stroke-width="1.2"/>
+        <circle cx="54" cy="36" r="3" fill="#FDDCAA" stroke="#8B4513" stroke-width="1.2"/>
+      </svg>
+    </div>
+    <div class="card-name">Bench Press</div>
+    <div class="card-cta">Track it →</div>
+  </button>
+
+  <!-- SQUAT -->
+  <button class="exercise-card" onclick="alert('Squat — coming soon!')">
+    <div class="card-icon">
+      <svg viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- bar across shoulders -->
+        <rect x="10" y="30" width="68" height="7" rx="3.5" fill="#8B4513" stroke="#4A2C0A" stroke-width="1.5"/>
+        <!-- left plates -->
+        <rect x="10" y="25" width="6" height="17" rx="2" fill="#E76F51" stroke="#8B4513" stroke-width="1.5"/>
+        <!-- right plates -->
+        <rect x="72" y="25" width="6" height="17" rx="2" fill="#E76F51" stroke="#8B4513" stroke-width="1.5"/>
+        <!-- body squatting -->
+        <!-- torso leaning forward -->
+        <rect x="34" y="32" width="20" height="18" rx="6" fill="#FDDCAA" stroke="#8B4513" stroke-width="1.5"/>
+        <!-- head -->
+        <circle cx="44" cy="22" r="9" fill="#FDDCAA" stroke="#8B4513" stroke-width="1.5"/>
+        <!-- eyes -->
+        <circle cx="41" cy="21" r="1.3" fill="#4A2C0A"/>
+        <circle cx="47" cy="21" r="1.3" fill="#4A2C0A"/>
+        <!-- determined face / gritted teeth -->
+        <rect x="40" y="25" width="8" height="3" rx="1.5" fill="#8B4513" opacity="0.25"/>
+        <path d="M40 26.5 Q44 29 48 26.5" stroke="#8B4513" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        <!-- arms holding bar -->
+        <line x1="34" y1="36" x2="22" y2="32" stroke="#FDDCAA" stroke-width="5" stroke-linecap="round"/>
+        <line x1="54" y1="36" x2="66" y2="32" stroke="#FDDCAA" stroke-width="5" stroke-linecap="round"/>
+        <!-- legs bent (squat) -->
+        <!-- left leg -->
+        <line x1="38" y1="50" x2="26" y2="64" stroke="#FDDCAA" stroke-width="6" stroke-linecap="round"/>
+        <line x1="26" y1="64" x2="18" y2="75" stroke="#FDDCAA" stroke-width="6" stroke-linecap="round"/>
+        <!-- right leg -->
+        <line x1="50" y1="50" x2="62" y2="64" stroke="#FDDCAA" stroke-width="6" stroke-linecap="round"/>
+        <line x1="62" y1="64" x2="70" y2="75" stroke="#FDDCAA" stroke-width="6" stroke-linecap="round"/>
+        <!-- feet -->
+        <rect x="12" y="73" width="12" height="5" rx="2.5" fill="#C47B3A" stroke="#8B4513" stroke-width="1.2"/>
+        <rect x="64" y="73" width="12" height="5" rx="2.5" fill="#C47B3A" stroke="#8B4513" stroke-width="1.2"/>
+      </svg>
+    </div>
+    <div class="card-name">Squat</div>
+    <div class="card-cta">Track it →</div>
+  </button>
+
+  <!-- DEADLIFT -->
+  <button class="exercise-card" onclick="alert('Deadlift — coming soon!')">
+    <div class="card-icon">
+      <svg viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- floor plates -->
+        <circle cx="20" cy="68" r="14" fill="#E76F51" stroke="#8B4513" stroke-width="2"/>
+        <circle cx="20" cy="68" r="9"  fill="#F4A261" stroke="#8B4513" stroke-width="1.5"/>
+        <circle cx="68" cy="68" r="14" fill="#E76F51" stroke="#8B4513" stroke-width="2"/>
+        <circle cx="68" cy="68" r="9"  fill="#F4A261" stroke="#8B4513" stroke-width="1.5"/>
+        <!-- bar -->
+        <rect x="14" y="64" width="60" height="8" rx="4" fill="#8B4513" stroke="#4A2C0A" stroke-width="1.5"/>
+        <!-- person hinging -->
+        <!-- legs straight -->
+        <line x1="36" y1="65" x2="30" y2="80" stroke="#FDDCAA" stroke-width="6" stroke-linecap="round"/>
+        <line x1="52" y1="65" x2="58" y2="80" stroke="#FDDCAA" stroke-width="6" stroke-linecap="round"/>
+        <!-- feet -->
+        <rect x="24" y="78" width="12" height="5" rx="2.5" fill="#C47B3A" stroke="#8B4513" stroke-width="1.2"/>
+        <rect x="52" y="78" width="12" height="5" rx="2.5" fill="#C47B3A" stroke="#8B4513" stroke-width="1.2"/>
+        <!-- torso bent forward -->
+        <rect x="30" y="46" width="28" height="20" rx="7" fill="#FDDCAA" stroke="#8B4513" stroke-width="1.5" transform="rotate(-15 44 56)"/>
+        <!-- arms down gripping -->
+        <line x1="36" y1="60" x2="32" y2="68" stroke="#FDDCAA" stroke-width="5" stroke-linecap="round"/>
+        <line x1="52" y1="60" x2="56" y2="68" stroke="#FDDCAA" stroke-width="5" stroke-linecap="round"/>
+        <!-- head -->
+        <circle cx="56" cy="37" r="9" fill="#FDDCAA" stroke="#8B4513" stroke-width="1.5"/>
+        <circle cx="54" cy="36" r="1.3" fill="#4A2C0A"/>
+        <circle cx="59" cy="36" r="1.3" fill="#4A2C0A"/>
+        <path d="M53 40 Q56.5 42.5 60 40" stroke="#8B4513" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="card-name">Deadlift</div>
+    <div class="card-cta">Track it →</div>
+  </button>
+
+  <!-- OVERHEAD PRESS -->
+  <button class="exercise-card" onclick="alert('Overhead Press — coming soon!')">
+    <div class="card-icon">
+      <svg viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- bar overhead -->
+        <rect x="10" y="14" width="68" height="7" rx="3.5" fill="#8B4513" stroke="#4A2C0A" stroke-width="1.5"/>
+        <rect x="10" y="10" width="6" height="15" rx="2" fill="#E76F51" stroke="#8B4513" stroke-width="1.5"/>
+        <rect x="72" y="10" width="6" height="15" rx="2" fill="#E76F51" stroke="#8B4513" stroke-width="1.5"/>
+        <!-- person standing, arms up -->
+        <!-- head -->
+        <circle cx="44" cy="32" r="9" fill="#FDDCAA" stroke="#8B4513" stroke-width="1.5"/>
+        <circle cx="41" cy="31" r="1.3" fill="#4A2C0A"/>
+        <circle cx="47" cy="31" r="1.3" fill="#4A2C0A"/>
+        <path d="M41 35.5 Q44 38 47 35.5" stroke="#8B4513" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        <!-- body -->
+        <rect x="34" y="40" width="20" height="22" rx="6" fill="#FDDCAA" stroke="#8B4513" stroke-width="1.5"/>
+        <!-- arms raised -->
+        <line x1="34" y1="44" x2="22" y2="20" stroke="#FDDCAA" stroke-width="5" stroke-linecap="round"/>
+        <line x1="54" y1="44" x2="66" y2="20" stroke="#FDDCAA" stroke-width="5" stroke-linecap="round"/>
+        <!-- hands -->
+        <circle cx="21" cy="19" r="3.5" fill="#FDDCAA" stroke="#8B4513" stroke-width="1.2"/>
+        <circle cx="67" cy="19" r="3.5" fill="#FDDCAA" stroke="#8B4513" stroke-width="1.2"/>
+        <!-- legs -->
+        <line x1="38" y1="62" x2="34" y2="80" stroke="#FDDCAA" stroke-width="6" stroke-linecap="round"/>
+        <line x1="50" y1="62" x2="54" y2="80" stroke="#FDDCAA" stroke-width="6" stroke-linecap="round"/>
+        <!-- feet -->
+        <rect x="27" y="78" width="12" height="5" rx="2.5" fill="#C47B3A" stroke="#8B4513" stroke-width="1.2"/>
+        <rect x="50" y="78" width="12" height="5" rx="2.5" fill="#C47B3A" stroke="#8B4513" stroke-width="1.2"/>
+      </svg>
+    </div>
+    <div class="card-name">Overhead Press</div>
+    <div class="card-cta">Track it →</div>
+  </button>
+
+  <!-- BARBELL ROW -->
+  <button class="exercise-card" onclick="alert('Barbell Row — coming soon!')">
+    <div class="card-icon">
+      <svg viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- bar at waist height mid-pull -->
+        <rect x="10" y="52" width="68" height="7" rx="3.5" fill="#8B4513" stroke="#4A2C0A" stroke-width="1.5"/>
+        <circle cx="18" cy="56" r="11" fill="#E76F51" stroke="#8B4513" stroke-width="1.8"/>
+        <circle cx="18" cy="56" r="6.5" fill="#F4A261" stroke="#8B4513" stroke-width="1.2"/>
+        <circle cx="70" cy="56" r="11" fill="#E76F51" stroke="#8B4513" stroke-width="1.8"/>
+        <circle cx="70" cy="56" r="6.5" fill="#F4A261" stroke="#8B4513" stroke-width="1.2"/>
+        <!-- person bent over rowing -->
+        <!-- head -->
+        <circle cx="60" cy="26" r="9" fill="#FDDCAA" stroke="#8B4513" stroke-width="1.5"/>
+        <circle cx="57" cy="25" r="1.3" fill="#4A2C0A"/>
+        <circle cx="63" cy="25" r="1.3" fill="#4A2C0A"/>
+        <path d="M57 29 Q60 31.5 63 29" stroke="#8B4513" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        <!-- torso -->
+        <rect x="30" y="34" width="28" height="18" rx="7" fill="#FDDCAA" stroke="#8B4513" stroke-width="1.5" transform="rotate(10 44 43)"/>
+        <!-- arms pulling -->
+        <line x1="38" y1="48" x2="28" y2="56" stroke="#FDDCAA" stroke-width="5" stroke-linecap="round"/>
+        <line x1="50" y1="44" x2="42" y2="54" stroke="#FDDCAA" stroke-width="5" stroke-linecap="round"/>
+        <!-- legs -->
+        <line x1="38" y1="52" x2="34" y2="76" stroke="#FDDCAA" stroke-width="6" stroke-linecap="round"/>
+        <line x1="48" y1="52" x2="52" y2="76" stroke="#FDDCAA" stroke-width="6" stroke-linecap="round"/>
+        <rect x="27" y="74" width="12" height="5" rx="2.5" fill="#C47B3A" stroke="#8B4513" stroke-width="1.2"/>
+        <rect x="47" y="74" width="12" height="5" rx="2.5" fill="#C47B3A" stroke="#8B4513" stroke-width="1.2"/>
+      </svg>
+    </div>
+    <div class="card-name">Barbell Row</div>
+    <div class="card-cta">Track it →</div>
+  </button>
+
+  <!-- PULL-UP -->
+  <button class="exercise-card" onclick="alert('Pull-Up — coming soon!')">
+    <div class="card-icon">
+      <svg viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- pull-up bar -->
+        <rect x="8" y="14" width="72" height="7" rx="3.5" fill="#8B4513" stroke="#4A2C0A" stroke-width="2"/>
+        <!-- left bracket -->
+        <rect x="10" y="6" width="6" height="16" rx="3" fill="#C47B3A" stroke="#8B4513" stroke-width="1.5"/>
+        <!-- right bracket -->
+        <rect x="72" y="6" width="6" height="16" rx="3" fill="#C47B3A" stroke="#8B4513" stroke-width="1.5"/>
+        <!-- person hanging chin above bar -->
+        <!-- head above bar -->
+        <circle cx="44" cy="10" r="8" fill="#FDDCAA" stroke="#8B4513" stroke-width="1.5"/>
+        <circle cx="41.5" cy="9" r="1.2" fill="#4A2C0A"/>
+        <circle cx="46.5" cy="9" r="1.2" fill="#4A2C0A"/>
+        <path d="M41.5 13 Q44 15.5 46.5 13" stroke="#8B4513" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        <!-- arms bent, holding bar -->
+        <line x1="44" y1="18" x2="30" y2="20" stroke="#FDDCAA" stroke-width="5" stroke-linecap="round"/>
+        <line x1="44" y1="18" x2="58" y2="20" stroke="#FDDCAA" stroke-width="5" stroke-linecap="round"/>
+        <!-- hands -->
+        <circle cx="29" cy="19" r="3.5" fill="#FDDCAA" stroke="#8B4513" stroke-width="1.2"/>
+        <circle cx="59" cy="19" r="3.5" fill="#FDDCAA" stroke="#8B4513" stroke-width="1.2"/>
+        <!-- body hanging -->
+        <rect x="34" y="20" width="20" height="26" rx="7" fill="#FDDCAA" stroke="#8B4513" stroke-width="1.5"/>
+        <!-- legs hanging -->
+        <line x1="40" y1="46" x2="36" y2="68" stroke="#FDDCAA" stroke-width="6" stroke-linecap="round"/>
+        <line x1="48" y1="46" x2="52" y2="68" stroke="#FDDCAA" stroke-width="6" stroke-linecap="round"/>
+        <!-- feet -->
+        <rect x="30" y="66" width="12" height="5" rx="2.5" fill="#C47B3A" stroke="#8B4513" stroke-width="1.2"/>
+        <rect x="47" y="66" width="12" height="5" rx="2.5" fill="#C47B3A" stroke="#8B4513" stroke-width="1.2"/>
+      </svg>
+    </div>
+    <div class="card-name">Pull-Up</div>
+    <div class="card-cta">Track it →</div>
+  </button>
+
+</div>
+
+<!-- FOOTER NOTE -->
+<div class="footer-note">🏆 Every pound counts. Start logging and see the world differently.</div>
+
+</body>
+</html>
